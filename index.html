@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+   <nav class="navbar bg-dark">
+    <div class="container">
+        <span class="navbar-brand text-white fs-2 mx-auto  ">
+            نظام إدارة الطلاب
+        </span>
+     </div>
+
+ <div class="container mt-5">
+ </nav>
+
+  <div class="inputs   ">
+   <div class="form-floating mb-3 w-75  mt-5 mx-auto">
+    <input value="" type="text" class="form-control " id="studentName" placeholder="اسم الطالب">   
+    <label for="studentName" class="form-label">اسم الطالب</label>
+   </div>  
+
+   <div class="form-floating mb-3 w-75  mx-auto">
+   <input type="text" class="form-control " id="studentPhone" placeholder="هاتف  الطالب">         
+   <label for="studentPhone" class="form-label"> رقم هاتف الطالب</label>
+
+   </div>    
+   <div class="form-floating mb-3 w-75  mx-auto">
+    <input type="text" class="form-control " id="perentPhone" placeholder="رقم ولي الطالب">
+    <label for="perentPhone" class="form-label"> رقم ولي الامر</label>
+    </div>
+ <div class="mb-3  mx-auto">
+    <select  class="form-select w-75  mx-auto" id="class">
+    
+        <option value="" selected disabled>اختر الصف الدراسي</option>
+        <option value="الأول الإعدادي">الأول الإعدادي</option>
+        <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+        <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+        <option value="الأول الثانوي">الأول الثانوي</option>
+        <option value="الثاني الثانوي">الثاني الثانوي</option>
+        <option value="الثالث الثانوي">الثالث الثانوي</option>
+    </select>
+</div>
+    <div class="mb-3 w-75  mx-auto">
+  <label for="notes"  class="form-label"> </label>
+  <textarea class="form-control" placeholder="ملحوظه عن الطالب" id="Notes" rows="3"></textarea>
+</div>
+  </div>
+</div>
+
+        <!--add-Button -->
+
+<div class="d-grid mt-5 w-25 mb-5  mx-auto">
+  <button onclick="addStudent()" class=" btn btn-success" type="button">+++ اضافة طالب +++</button>
+</div>
+
+<div>
+
+  
+  <input  oninput=" search( )" id="search" class="w-25 mx-auto form-control"   type="text" placeholder="استعلام عن طالب"  aria-label="default input example">
+</div>
+
+<!--table Display student-->
+<div class="teble  w-75 mx-auto table-responsive     ">
+    <table class="table mt-4  table-striped">
+  <thead>
+    <tr>
+      <th scope="col">ترتيب الطالب</th>
+      <th scope="col">اسم الطالب</th>
+      <th scope="col">هاتف الطالب </th>
+      <th scope="col">هاتف ولي الامر </th>
+      <th scope="col"> المرحله الدراسيه</th>
+      <th scope="col">  ملحوظة عن الطالب</th>
+      <th scope="col"> حذف الطالب </th>
+      <th scope="col">  تعديل بيانات الطالب</th>
+    </tr>
+  </thead>
+  <tbody id="table-row">
+  
+    
+  </tbody>
+</table>
+</div>
+
+
+
+<script src="js/bootstrap.bundle.js"></script>
+<script src="js/index.js"></script>
+ 
+</body>
+</html>
