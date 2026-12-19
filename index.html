@@ -1,98 +1,1206 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة أ/ أسماء الجوهري للعلوم الشرعية والعربية</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- مكتبات توليد وقراءة QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --brand-primary: #0f5132;
+      --brand-dark: #0a3622;
+      --brand-gold: #d4af37;
+      --brand-soft: #eef6f1;
+    }
+
+    body {
+      background-color: #f4f7f5;
+    }
+
+    .brand-navbar {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand-primary));
+      border-bottom: 3px solid var(--brand-gold);
+    }
+
+    .brand-gold {
+      color: var(--brand-gold) !important;
+    }
+
+    .bg-brand {
+      background-color: var(--brand-primary) !important;
+      color: #ffffff !important;
+    }
+
+    .btn-brand {
+      background-color: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .btn-brand:hover {
+      background-color: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    .sidebar {
+      min-height: calc(100vh - 64px);
+      background-color: #12291f;
+    }
+
+    .sidebar .nav-link {
+      color: #d8e5df;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: var(--brand-primary);
+      color: #ffffff;
+      border-right: 3px solid var(--brand-gold);
+    }
+
+    .whitespace-pre {
+      white-space: pre-wrap;
+    }
+
+    #sessionQrBox img,
+    #sessionQrBox canvas {
+      margin: 0 auto;
+    }
+
+    /* ==========================================
+       تنسيق التقرير المالي الاحترافي بالبوردرات
+       ========================================== */
+    .report-sheet {
+      background: #ffffff;
+      border: 3px double var(--brand-primary);
+      border-radius: 10px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .report-header-box {
+      border: 2px solid var(--brand-primary);
+      border-bottom: 4px solid var(--brand-gold);
+      background-color: var(--brand-soft);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .report-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .report-summary-item {
+      flex: 1 1 180px;
+      border: 1.5px solid #c9dcd1;
+      border-right: 4px solid var(--brand-primary);
+      border-radius: 6px;
+      padding: 10px 14px;
+      background-color: #fbfdfc;
+    }
+
+    .report-table {
+      border: 2px solid var(--brand-dark) !important;
+    }
+
+    .report-table th,
+    .report-table td {
+      border: 1.5px solid #adb5bd !important;
+      vertical-align: middle;
+    }
+
+    .report-table thead th {
+      background-color: var(--brand-primary) !important;
+      color: #ffffff !important;
+      border-color: var(--brand-dark) !important;
+    }
+
+    .report-table tfoot td {
+      background-color: var(--brand-soft) !important;
+      border-top: 2.5px solid var(--brand-primary) !important;
+    }
+
+    .report-footer-box {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border: 2px dashed var(--brand-primary);
+      border-radius: 8px;
+      background-color: #fafcfb;
+    }
+
+    .report-signature-line {
+      border-top: 1.5px solid #495057;
+      width: 180px;
+      margin-top: 28px;
+      padding-top: 4px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #495057;
+    }
+
+    /* تنسيق الطباعة */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #mainContent {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .report-sheet {
+        box-shadow: none !important;
+        border: 3px double #0f5132 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  
-   <nav class="navbar bg-dark">
-    <div class="container">
-        <span class="navbar-brand text-white fs-2 mx-auto  ">
-            نظام إدارة الطلاب
-        </span>
-     </div>
 
- <div class="container mt-5">
- </nav>
+  <!-- الشريط العلوي بهوية المنصة -->
+  <nav class="navbar navbar-dark brand-navbar no-print py-2">
+    <div class="container-fluid px-4">
+      <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-book-quran fa-2x brand-gold"></i>
+        <div>
+          <span class="navbar-brand fs-5 fw-bold d-block lh-1 mb-1">
+            منصة أ/ أسماء الجوهري
+          </span>
+          <small class="text-light opacity-75">للعلوم الشرعية والعربية</small>
+        </div>
+      </div>
 
-  <div class="inputs   ">
-   <div class="form-floating mb-3 w-75  mt-5 mx-auto">
-    <input value="" type="text" class="form-control " id="studentName" placeholder="اسم الطالب">   
-    <label for="studentName" class="form-label">اسم الطالب</label>
-   </div>  
-
-   <div class="form-floating mb-3 w-75  mx-auto">
-   <input type="text" class="form-control " id="studentPhone" placeholder="هاتف  الطالب">         
-   <label for="studentPhone" class="form-label"> رقم هاتف الطالب</label>
-
-   </div>    
-   <div class="form-floating mb-3 w-75  mx-auto">
-    <input type="text" class="form-control " id="perentPhone" placeholder="رقم ولي الطالب">
-    <label for="perentPhone" class="form-label"> رقم ولي الامر</label>
+      <div id="topStaffControls" class="d-flex align-items-center gap-2 d-none">
+        <span id="currentUserBadge" class="badge bg-light text-dark fs-6"></span>
+        <button onclick="handleAdminLogout()" class="btn btn-outline-warning btn-sm" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i> خروج
+        </button>
+      </div>
     </div>
- <div class="mb-3  mx-auto">
-    <select  class="form-select w-75  mx-auto" id="class">
-    
-        <option value="" selected disabled>اختر الصف الدراسي</option>
-        <option value="الأول الإعدادي">الأول الإعدادي</option>
-        <option value="الثاني الإعدادي">الثاني الإعدادي</option>
-        <option value="الثالث الإعدادي">الثالث الإعدادي</option>
-        <option value="الأول الثانوي">الأول الثانوي</option>
-        <option value="الثاني الثانوي">الثاني الثانوي</option>
-        <option value="الثالث الثانوي">الثالث الثانوي</option>
-    </select>
-</div>
-    <div class="mb-3 w-75  mx-auto">
-  <label for="notes"  class="form-label"> </label>
-  <textarea class="form-control" placeholder="ملحوظه عن الطالب" id="Notes" rows="3"></textarea>
-</div>
+  </nav>
+
+  <!-- الهيكل الرئيسي: قائمة جانبية + محتوى -->
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- القائمة الجانبية (Sidebar) -->
+      <aside class="col-md-3 col-lg-2 text-white p-3 sidebar no-print">
+        <h6 class="brand-gold mb-3 px-2 fw-bold">إدارة المنصة</h6>
+        <ul class="nav flex-column">
+          <li class="nav-item" id="navItemLogin">
+            <button id="navLoginBtn" onclick="showSection('staffLogin')" class="nav-link w-100 text-start active" type="button">
+              <i class="fa-solid fa-right-to-bracket ms-2"></i> دخول الإدارة والمدرسين
+            </button>
+          </li>
+          <li class="nav-item d-none" id="navItemDashboard">
+            <button id="navDashboardBtn" onclick="showSection('dashboard')" class="nav-link w-100 text-start" type="button">
+              <i class="fa-solid fa-chart-pie ms-2"></i> لوحة التحكم والتقارير
+            </button>
+          </li>
+          <li class="nav-item d-none" id="navItemStudents">
+            <button id="navStudentsBtn" onclick="showSection('students')" class="nav-link w-100 text-start" type="button">
+              <i class="fa-solid fa-users ms-2"></i> إدارة الطلاب
+            </button>
+          </li>
+          <li class="nav-item d-none" id="navItemGroups">
+            <button id="navGroupsBtn" onclick="showSection('groups')" class="nav-link w-100 text-start" type="button">
+              <i class="fa-solid fa-calendar-days ms-2"></i> المجموعات والمواعيد
+            </button>
+          </li>
+          <li class="nav-item d-none" id="navItemAttendance">
+            <button id="navAttendanceBtn" onclick="showSection('attendance')" class="nav-link w-100 text-start" type="button">
+              <i class="fa-solid fa-qrcode ms-2"></i> الحضور والغياب (QR)
+            </button>
+          </li>
+          <li class="nav-item d-none" id="navItemLmsAdmin">
+            <button id="navLmsAdminBtn" onclick="showSection('lmsAdmin')" class="nav-link w-100 text-start" type="button">
+              <i class="fa-solid fa-chalkboard-user ms-2"></i> الواجبات والتصحيح
+            </button>
+          </li>
+          <!-- شاشة الصلاحيات: تظهر لأ/ أسماء الجوهري فقط -->
+          <li class="nav-item d-none" id="navItemUsersAdmin">
+            <button id="navUsersAdminBtn" onclick="showSection('usersAdmin')" class="nav-link w-100 text-start" type="button">
+              <i class="fa-solid fa-user-shield ms-2 brand-gold"></i> صلاحيات المستخدمين
+            </button>
+          </li>
+
+          <li class="nav-item mt-3 pt-3 border-top border-secondary">
+            <button id="navStudentPortalBtn" onclick="showSection('studentPortal')" class="nav-link w-100 text-start" type="button">
+              <i class="fa-solid fa-user-graduate ms-2 brand-gold"></i> بوابة الطالب (المنصة)
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- منطقة المحتوى -->
+      <main id="mainContent" class="col-md-9 col-lg-10 p-4">
+
+        <!-- ========================================== -->
+        <!-- شاشة تسجيل دخول الإدارة والمدرسين المساعدين -->
+        <!-- ========================================== -->
+        <section id="staffLoginSection" class="no-print">
+          <div class="card shadow-sm mx-auto mt-5" style="max-width: 450px;">
+            <div class="card-header bg-brand text-center py-3">
+              <h5 class="mb-0">
+                <i class="fa-solid fa-lock brand-gold"></i> دخول الإدارة والمدرسين المساعدين
+              </h5>
+            </div>
+            <div class="card-body p-4">
+              <div id="loginAlert" class="alert alert-danger d-none" role="alert"></div>
+
+              <form onsubmit="handleAdminLogin(event)">
+                <div class="mb-3">
+                  <label for="adminUsername" class="form-label">اسم المستخدم أو البريد الإلكتروني</label>
+                  <input type="text" id="adminUsername" class="form-control" placeholder="admin أو إيميل المدرس المساعد" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="adminPassword" class="form-label">كلمة المرور</label>
+                  <input type="password" id="adminPassword" class="form-control" placeholder="أدخل كلمة المرور" required>
+                </div>
+
+                <button type="submit" class="btn btn-brand w-100">
+                  <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
+                </button>
+              </form>
+
+              <div class="mt-3 pt-3 border-top small text-muted">
+                <div><strong>الأدمن (أ/ أسماء):</strong> <code>admin</code> / <code>1234</code></div>
+                <div><strong>مدرس مساعد (تجربة):</strong> <code>mohamed@platform.com</code> / <code>1234</code></div>
+                <div><strong>سكرتارية (تجربة):</strong> <code>salma@platform.com</code> / <code>1234</code></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- الشاشة 1: لوحة التحكم والتقارير            -->
+        <!-- ========================================== -->
+        <section id="dashboardSection" class="d-none">
+
+          <!-- شريط علوي للداشبورد -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 no-print">
+            <div>
+              <h3 class="mb-0 fw-bold text-success">
+                <i class="fa-solid fa-gauge-high"></i> لوحة التحكم والإحصائيات
+              </h3>
+              <small class="text-muted">منصة أ/ أسماء الجوهري للعلوم الشرعية والعربية</small>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <select id="reportScopeFilter" class="form-select w-auto" onchange="onReportScopeChange()">
+                <option value="month">تقرير شهر معين</option>
+                <option value="year">تقرير سنة مالية كاملة</option>
+              </select>
+
+              <select id="dashboardMonthFilter" class="form-select w-auto" onchange="renderDashboard()">
+                <option value="1">شهر 1 - يناير</option>
+                <option value="2">شهر 2 - فبراير</option>
+                <option value="3">شهر 3 - مارس</option>
+                <option value="4">شهر 4 - أبريل</option>
+                <option value="5">شهر 5 - مايو</option>
+                <option value="6">شهر 6 - يونيو</option>
+                <option value="7">شهر 7 - يوليو</option>
+                <option value="8">شهر 8 - أغسطس</option>
+                <option value="9">شهر 9 - سبتمبر</option>
+                <option value="10">شهر 10 - أكتوبر</option>
+                <option value="11">شهر 11 - نوفمبر</option>
+                <option value="12">شهر 12 - ديسمبر</option>
+              </select>
+
+              <select id="dashboardYearFilter" class="form-select w-auto" onchange="renderDashboard()"></select>
+
+              <button id="loadDemoBtn" onclick="resetAndLoadDemoData()" class="btn btn-outline-success text-nowrap" type="button">
+                <i class="fa-solid fa-database"></i> تحميل بيانات تجريبية
+              </button>
+            </div>
+          </div>
+
+          <!-- كروت إحصائيات الطلاب والحضور والمالية -->
+          <div class="row g-3 mb-4 no-print">
+            <div class="col-sm-6 col-xl-2">
+              <div class="card border-0 shadow-sm h-100 border-start border-primary border-4">
+                <div class="card-body">
+                  <div class="text-muted small mb-1">إجمالي الطلاب</div>
+                  <h3 id="statTotalStudents" class="fw-bold text-primary mb-0">0</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-2">
+              <div class="card border-0 shadow-sm h-100 border-start border-success border-4">
+                <div class="card-body">
+                  <div class="text-muted small mb-1">الحاضرين اليوم</div>
+                  <h3 id="statPresentToday" class="fw-bold text-success mb-0">0</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-2">
+              <div class="card border-0 shadow-sm h-100 border-start border-secondary border-4">
+                <div class="card-body">
+                  <div class="text-muted small mb-1">الغائبين اليوم</div>
+                  <h3 id="statAbsentToday" class="fw-bold text-secondary mb-0">0</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-2">
+              <div class="card border-0 shadow-sm h-100 border-start border-danger border-4">
+                <div class="card-body">
+                  <div class="text-muted small mb-1">لم يدفعوا الشهر</div>
+                  <h3 id="statUnpaidStudents" class="fw-bold text-danger mb-0">0</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-2">
+              <div class="card border-0 shadow-sm h-100 border-start border-info border-4">
+                <div class="card-body">
+                  <div class="text-muted small mb-1">دفعوا (الفترة)</div>
+                  <h3 id="statPaidStudents" class="fw-bold text-info mb-0">0</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-2">
+              <div class="card border-0 shadow-sm h-100 border-start border-warning border-4">
+                <div class="card-body">
+                  <div class="text-muted small mb-1">إجمالي المدفوع</div>
+                  <h4 id="statTotalPaidAmount" class="fw-bold text-dark mb-0">0 ج.م</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- التقرير المالي الاحترافي القابل للطباعة -->
+          <div id="printableReport" class="report-sheet shadow-sm mb-4">
+
+            <!-- رأس التقرير الرسمي -->
+            <div class="report-header-box d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="p-2 rounded bg-brand text-center" style="width: 56px; height: 56px;">
+                  <i class="fa-solid fa-book-quran fa-2x brand-gold"></i>
+                </div>
+                <div>
+                  <h4 class="mb-1 fw-bold text-success">منصة أ/ أسماء الجوهري للعلوم الشرعية والعربية</h4>
+                  <h6 id="reportTitle" class="mb-0 fw-bold text-dark">التقرير المالي</h6>
+                </div>
+              </div>
+
+              <div class="text-start">
+                <div class="small text-muted mb-1">
+                  <strong>رقم التقرير:</strong> <span id="reportSerialNo">REP-001</span>
+                </div>
+                <div class="small text-muted mb-2" id="reportPrintDate"></div>
+                <button onclick="printFinancialReport()" class="btn btn-brand btn-sm no-print" type="button">
+                  <i class="fa-solid fa-print"></i> طباعة التقرير المالي
+                </button>
+              </div>
+            </div>
+
+            <!-- ملخص سريع داخل التقرير بالبوردرات -->
+            <div class="report-summary-strip">
+              <div class="report-summary-item">
+                <div class="small text-muted">إجمالي الطلاب المسجلين</div>
+                <div id="reportSummaryTotalStudents" class="fs-5 fw-bold text-dark">0 طالب</div>
+              </div>
+              <div class="report-summary-item">
+                <div class="small text-muted">عدد الطلاب الدافعين</div>
+                <div id="reportSummaryPaidStudents" class="fs-5 fw-bold text-success">0 طالب</div>
+              </div>
+              <div class="report-summary-item">
+                <div class="small text-muted">لم يدفعوا في الفترة</div>
+                <div id="reportSummaryUnpaidStudents" class="fs-5 fw-bold text-danger">0 طالب</div>
+              </div>
+              <div class="report-summary-item">
+                <div class="small text-muted">إجمالي المبلغ المحصّل</div>
+                <div id="reportSummaryTotalMoney" class="fs-5 fw-bold text-success">0 ج.م</div>
+              </div>
+            </div>
+
+            <!-- جدول التقرير ببوردرات واضحة -->
+            <div class="table-responsive">
+              <table class="table report-table table-striped align-middle text-center mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 55px;">م</th>
+                    <th scope="col" style="width: 110px;">كود الطالب</th>
+                    <th scope="col">اسم الطالب</th>
+                    <th scope="col">الصف الدراسي</th>
+                    <th scope="col" id="reportDetailsColHeader">تاريخ الدفع</th>
+                    <th scope="col" style="width: 150px;">المبلغ الإجمالي</th>
+                  </tr>
+                </thead>
+                <tbody id="reportTableBody"></tbody>
+                <tfoot class="fw-bold">
+                  <tr>
+                    <td colspan="4" class="text-end">
+                      إجمالي عدد الطلاب الدافعين في هذا التقرير: <span id="reportPaidCount" class="text-primary">0</span> طالب
+                    </td>
+                    <td class="text-end">الإجمالي الكلي:</td>
+                    <td id="reportTotalAmount" class="text-success fs-5">0 ج.م</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <!-- تذييل التقرير في الأسفل -->
+            <div class="report-footer-box">
+              <div class="row g-3 align-items-end">
+                <div class="col-md-8">
+                  <div class="mb-2">
+                    <i class="fa-solid fa-print text-success ms-1"></i>
+                    <strong>المستخدم الذي طبع التقرير:</strong>
+                    <span id="reportPrintedBy" class="badge bg-dark fs-6 px-3">-</span>
+                  </div>
+                  <div class="mb-2 small text-dark">
+                    <i class="fa-solid fa-user-pen text-primary ms-1"></i>
+                    <strong>آخر تعديل على البيانات بواسطة:</strong>
+                    <span id="reportEditorName">-</span>
+                  </div>
+                  <div class="small text-muted">
+                    <i class="fa-regular fa-clock ms-1"></i>
+                    <strong>تاريخ ووقت آخر تعديل / طباعة:</strong>
+                    <span id="reportLastModified">-</span>
+                  </div>
+                </div>
+                <div class="col-md-4 d-flex justify-content-md-end justify-content-center">
+                  <div class="report-signature-line">
+                    توقيع إدارة المنصة<br>
+                    <strong>أ/ أسماء الجوهري</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- آخر الطلاب المضافين -->
+          <div class="card shadow-sm no-print">
+            <div class="card-header bg-white fw-bold">
+              <i class="fa-solid fa-clock-rotate-left text-secondary"></i> آخر الطلاب المضافين
+            </div>
+            <div class="card-body p-0">
+              <ul id="recentStudentsList" class="list-group list-group-flush"></ul>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- الشاشة 2: إدارة الطلاب + الصلاحيات + الدفع -->
+        <!-- ========================================== -->
+        <section id="studentsSection" class="d-none no-print">
+
+          <h3 class="mb-4 fw-bold text-center text-success">
+            <i class="fa-solid fa-users"></i> إدارة بيانات الطلاب وحسابات المنصة
+          </h3>
+
+          <div id="formAlert" class="alert alert-danger w-75 mx-auto d-none" role="alert"></div>
+
+          <div class="card shadow-sm w-75 mx-auto mb-4">
+            <div class="card-header bg-brand fw-bold">
+              <i class="fa-solid fa-user-plus"></i> بيانات الطالب الأساسية
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="studentName" class="form-label">اسم الطالب *</label>
+                  <input type="text" class="form-control" id="studentName" placeholder="اسم الطالب ثلاثي">
+                </div>
+
+                <div class="col-md-4">
+                  <label for="studentPhone" class="form-label">رقم هاتف الطالب</label>
+                  <input type="text" class="form-control" id="studentPhone" placeholder="01xxxxxxxxx">
+                </div>
+
+                <div class="col-md-4">
+                  <label for="parentPhone" class="form-label">رقم ولي الأمر (واتساب)</label>
+                  <input type="text" class="form-control" id="parentPhone" placeholder="01xxxxxxxxx">
+                </div>
+
+                <div class="col-md-4">
+                  <label for="studentClass" class="form-label">الصف الدراسي</label>
+                  <select class="form-select" id="studentClass">
+                    <option value="" selected disabled>اختر الصف الدراسي</option>
+                    <option value="الأول الإعدادي">الأول الإعدادي</option>
+                    <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                    <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+                    <option value="الأول الثانوي">الأول الثانوي</option>
+                    <option value="الثاني الثانوي">الثاني الثانوي</option>
+                    <option value="الثالث الثانوي">الثالث الثانوي</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="studentGroup" class="form-label">المجموعة والميعاد</label>
+                  <select class="form-select" id="studentGroup" onchange="onStudentGroupSelect()">
+                    <option value="">بدون مجموعة محددة</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="studentNotes" class="form-label">ملحوظة عن الطالب</label>
+                  <input type="text" class="form-control" id="studentNotes" placeholder="ملاحظة اختيارية">
+                </div>
+
+                <div class="col-12 mt-3">
+                  <h6 class="text-primary fw-bold border-bottom pb-2">
+                    <i class="fa-solid fa-user-lock"></i> حساب الطالب على المنصة التعليمية
+                  </h6>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="studentEmail" class="form-label">البريد الإلكتروني (Email)</label>
+                  <input type="email" class="form-control" id="studentEmail" placeholder="مثال: student@platform.com">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="studentPassword" class="form-label">كلمة المرور (Password)</label>
+                  <input type="text" class="form-control" id="studentPassword" placeholder="كلمة مرور دخول الطالب">
+                </div>
+
+                <div class="col-12 mt-3">
+                  <h6 class="text-success fw-bold border-bottom pb-2">
+                    <i class="fa-solid fa-money-bill-wave"></i> بيانات دفع الشهر
+                  </h6>
+                </div>
+
+                <div class="col-md-3">
+                  <label for="paymentMonth" class="form-label">الشهر</label>
+                  <select class="form-select" id="paymentMonth" onchange="onPaymentMonthChange()">
+                    <option value="1">شهر 1 - يناير</option>
+                    <option value="2">شهر 2 - فبراير</option>
+                    <option value="3">شهر 3 - مارس</option>
+                    <option value="4">شهر 4 - أبريل</option>
+                    <option value="5">شهر 5 - مايو</option>
+                    <option value="6">شهر 6 - يونيو</option>
+                    <option value="7">شهر 7 - يوليو</option>
+                    <option value="8">شهر 8 - أغسطس</option>
+                    <option value="9">شهر 9 - سبتمبر</option>
+                    <option value="10">شهر 10 - أكتوبر</option>
+                    <option value="11">شهر 11 - نوفمبر</option>
+                    <option value="12">شهر 12 - ديسمبر</option>
+                  </select>
+                </div>
+
+                <div class="col-md-3">
+                  <label for="paymentStatus" class="form-label">حالة الدفع</label>
+                  <select class="form-select" id="paymentStatus" onchange="onPaymentStatusChange()">
+                    <option value="unpaid">لم يدفع</option>
+                    <option value="paid">تم الدفع</option>
+                  </select>
+                </div>
+
+                <div class="col-md-3">
+                  <label for="paymentAmount" class="form-label">قيمة الشهر (ج.م)</label>
+                  <input type="number" min="0" class="form-control" id="paymentAmount" placeholder="مثال: 200">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="paymentDate" class="form-label">تاريخ الدفع</label>
+                  <input type="date" class="form-control" id="paymentDate">
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-center gap-2 mt-4">
+                <button id="submitBtn" onclick="handleSaveStudent()" class="btn btn-brand px-4" type="button">
+                  <i class="fa-solid fa-plus"></i> إضافة طالب
+                </button>
+                <button id="cancelEditBtn" onclick="cancelEdit()" class="btn btn-secondary px-4 d-none" type="button">
+                  إلغاء التعديل
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-2 justify-content-center mb-3">
+            <div class="col-md-4">
+              <input
+                oninput="searchStudents()"
+                id="searchInput"
+                class="form-control"
+                type="text"
+                placeholder="ابحث بالكود (ST1)، الاسم، الهاتف، أو الإيميل..."
+              >
+            </div>
+            <div class="col-md-3">
+              <select id="filterGroupSelect" class="form-select" onchange="searchStudents()">
+                <option value="all">كل المجموعات</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select id="viewMonthFilter" class="form-select" onchange="searchStudents()">
+                <option value="1">مدفوعات: شهر 1 (يناير)</option>
+                <option value="2">مدفوعات: شهر 2 (فبراير)</option>
+                <option value="3">مدفوعات: شهر 3 (مارس)</option>
+                <option value="4">مدفوعات: شهر 4 (أبريل)</option>
+                <option value="5">مدفوعات: شهر 5 (مايو)</option>
+                <option value="6">مدفوعات: شهر 6 (يونيو)</option>
+                <option value="7">مدفوعات: شهر 7 (يوليو)</option>
+                <option value="8">مدفوعات: شهر 8 (أغسطس)</option>
+                <option value="9">مدفوعات: شهر 9 (سبتمبر)</option>
+                <option value="10">مدفوعات: شهر 10 (أكتوبر)</option>
+                <option value="11">مدفوعات: شهر 11 (نوفمبر)</option>
+                <option value="12">مدفوعات: شهر 12 (ديسمبر)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="w-100 mx-auto table-responsive bg-white rounded shadow-sm p-2">
+            <table class="table table-striped table-hover align-middle text-center mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th scope="col">الكود</th>
+                  <th scope="col">اسم الطالب</th>
+                  <th scope="col">الهاتف</th>
+                  <th scope="col">الصف / المجموعة</th>
+                  <th scope="col">حساب المنصة</th>
+                  <th scope="col">دفع الشهر</th>
+                  <th scope="col">القيمة</th>
+                  <th scope="col">الصلاحية (حظر)</th>
+                  <th scope="col">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="table-row"></tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- الشاشة 3: المجموعات ومواعيد الحصص          -->
+        <!-- ========================================== -->
+        <section id="groupsSection" class="d-none no-print">
+
+          <h3 class="mb-4 fw-bold text-success">
+            <i class="fa-solid fa-calendar-days"></i> إدارة المجموعات ومواعيد الحصص
+          </h3>
+
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-brand fw-bold">
+              <i class="fa-solid fa-plus-circle"></i> إضافة مجموعة وميعاد جديد
+            </div>
+            <div class="card-body">
+              <div id="groupFormAlert" class="alert alert-danger d-none" role="alert"></div>
+
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label for="groupName" class="form-label">اسم المجموعة *</label>
+                  <input type="text" id="groupName" class="form-control" placeholder="مثال: مجموعة السبت - فقه">
+                </div>
+
+                <div class="col-md-2">
+                  <label for="groupClass" class="form-label">الصف الدراسي</label>
+                  <select id="groupClass" class="form-select">
+                    <option value="الأول الإعدادي">الأول الإعدادي</option>
+                    <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                    <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+                    <option value="الأول الثانوي">الأول الثانوي</option>
+                    <option value="الثاني الثانوي">الثاني الثانوي</option>
+                    <option value="الثالث الثانوي">الثالث الثانوي</option>
+                  </select>
+                </div>
+
+                <div class="col-md-3">
+                  <label for="groupDays" class="form-label">أيام الحصص *</label>
+                  <input type="text" id="groupDays" class="form-control" placeholder="مثال: السبت والثلاثاء">
+                </div>
+
+                <div class="col-md-2">
+                  <label for="groupTime" class="form-label">ميعاد الحصة *</label>
+                  <input type="text" id="groupTime" class="form-control" placeholder="مثال: 4:00 عصراً">
+                </div>
+
+                <div class="col-md-2">
+                  <label for="groupPrice" class="form-label">قيمة الشهر (ج.م)</label>
+                  <input type="number" min="0" id="groupPrice" class="form-control" placeholder="200">
+                </div>
+
+                <div class="col-12">
+                  <button onclick="handleAddGroup()" class="btn btn-brand px-4" type="button">
+                    <i class="fa-solid fa-plus"></i> حفظ المجموعة
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="groupsCardsContainer" class="row g-3"></div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- الشاشة 4: الحضور والغياب + تفعيل QR        -->
+        <!-- ========================================== -->
+        <section id="attendanceSection" class="d-none no-print">
+
+          <h3 class="mb-4 fw-bold text-success">
+            <i class="fa-solid fa-qrcode"></i> الحضور والغياب وإحصائيات الحصص
+          </h3>
+
+          <div class="card shadow-sm mb-4">
+            <div class="card-body">
+              <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                  <label for="attendanceGroupSelect" class="form-label fw-bold">اختر المجموعة / الصف</label>
+                  <select id="attendanceGroupSelect" class="form-select" onchange="renderAttendanceSheet()">
+                    <option value="all">جميع الطلاب</option>
+                  </select>
+                </div>
+
+                <div class="col-md-3">
+                  <label for="attendanceDateInput" class="form-label fw-bold">تاريخ الحصة</label>
+                  <input type="date" id="attendanceDateInput" class="form-control" onchange="renderAttendanceSheet()">
+                </div>
+
+                <div class="col-md-5 d-flex gap-2">
+                  <button onclick="activateSessionQr()" class="btn btn-brand flex-grow-1" type="button">
+                    <i class="fa-solid fa-qrcode"></i> تفعيل QR للحصة الحالية
+                  </button>
+                  <button onclick="deactivateSessionQr()" class="btn btn-outline-danger" type="button">
+                    إيقاف QR
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="activeQrCard" class="card shadow-sm border-success mb-4 d-none">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold"><i class="fa-solid fa-wifi"></i> QR الحضور مُفعّل الآن — يمكن للطلاب عمل Scan من بوابة الطالب</span>
+              <span id="activeQrCodeText" class="badge bg-light text-dark fs-6"></span>
+            </div>
+            <div class="card-body text-center">
+              <div id="sessionQrBox" class="my-2"></div>
+              <p class="text-muted small mb-0 mt-2">
+                أظهر هذا الكود للطلاب على الشاشة أو أعطهم كود الجلسة أعلاه لتسجيل الحضور الفوري.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-3">
+              <div class="card border-0 shadow-sm text-center p-3">
+                <small class="text-muted">إجمالي طلاب القائمة</small>
+                <h3 id="attTotalCount" class="fw-bold text-primary mb-0">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card border-0 shadow-sm text-center p-3">
+                <small class="text-muted">الحاضرين</small>
+                <h3 id="attPresentCount" class="fw-bold text-success mb-0">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card border-0 shadow-sm text-center p-3">
+                <small class="text-muted">الغائبين</small>
+                <h3 id="attAbsentCount" class="fw-bold text-danger mb-0">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card border-0 shadow-sm text-center p-3">
+                <small class="text-muted">نسبة الحضور</small>
+                <h3 id="attRatePercent" class="fw-bold text-dark mb-0">0%</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle text-center mb-0">
+                  <thead class="table-dark">
+                    <tr>
+                      <th scope="col">الكود</th>
+                      <th scope="col">اسم الطالب</th>
+                      <th scope="col">الصف / المجموعة</th>
+                      <th scope="col">الحالة</th>
+                      <th scope="col">طريقة التحضير</th>
+                      <th scope="col">تسجيل الحضور / الغياب</th>
+                      <th scope="col">تواصل ولي الأمر</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attendanceTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- الشاشة 5: إدارة الواجبات والتصحيح          -->
+        <!-- ========================================== -->
+        <section id="lmsAdminSection" class="d-none no-print">
+
+          <h3 class="mb-4 fw-bold text-success">
+            <i class="fa-solid fa-chalkboard-user"></i> إدارة الواجبات والتصحيح — أ/ أسماء الجوهري
+          </h3>
+
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-brand fw-bold">
+              <i class="fa-solid fa-file-word"></i> إضافة واجب / أسئلة جديدة (مع إمكانية رفع ملف Word)
+            </div>
+            <div class="card-body">
+              <div id="lmsFormAlert" class="alert alert-danger d-none" role="alert"></div>
+
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="assignmentTitle" class="form-label">عنوان الواجب / الاختبار *</label>
+                  <input type="text" id="assignmentTitle" class="form-control" placeholder="مثال: واجب النحو - الوحدة الأولى">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="assignmentClass" class="form-label">الصف المستهدف</label>
+                  <select id="assignmentClass" class="form-select">
+                    <option value="الكل">كل الصفوف</option>
+                    <option value="الأول الإعدادي">الأول الإعدادي</option>
+                    <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                    <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+                    <option value="الأول الثانوي">الأول الثانوي</option>
+                    <option value="الثاني الثانوي">الثاني الثانوي</option>
+                    <option value="الثالث الثانوي">الثالث الثانوي</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2">
+                  <label for="assignmentMaxScore" class="form-label">الدرجة النهائية</label>
+                  <input type="number" min="1" id="assignmentMaxScore" class="form-control" value="10">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="assignmentDueDate" class="form-label">آخر موعد للتسليم</label>
+                  <input type="date" id="assignmentDueDate" class="form-control">
+                </div>
+
+                <div class="col-md-8">
+                  <label for="assignmentQuestion" class="form-label">نص الأسئلة / تفاصيل الواجب</label>
+                  <textarea id="assignmentQuestion" class="form-control" rows="3" placeholder="اكتب الأسئلة هنا أو ارفق ملف Word..."></textarea>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="assignmentFile" class="form-label">رفع ملف Word / PDF (اختياري)</label>
+                  <input type="file" id="assignmentFile" class="form-control" accept=".doc,.docx,.pdf">
+                  <small class="text-muted">الحد الأقصى 1.5 ميجابايت للتخزين المحلي.</small>
+                </div>
+
+                <div class="col-12">
+                  <button onclick="handleAddAssignment()" class="btn btn-brand px-4" type="button">
+                    <i class="fa-solid fa-paper-plane"></i> نشر الواجب للطلاب
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white fw-bold">
+              <i class="fa-solid fa-list-check text-secondary"></i> الواجبات والأسئلة المنشورة
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle text-center mb-0">
+                  <thead class="table-dark">
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">العنوان</th>
+                      <th scope="col">الصف</th>
+                      <th scope="col">الأسئلة / الملف</th>
+                      <th scope="col">الدرجة</th>
+                      <th scope="col">آخر موعد</th>
+                      <th scope="col">التسليمات</th>
+                      <th scope="col">حذف</th>
+                    </tr>
+                  </thead>
+                  <tbody id="assignmentsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <span class="fw-bold">
+                <i class="fa-solid fa-check-double text-success"></i> إجابات الطلاب والتصحيح
+              </span>
+
+              <select id="submissionStatusFilter" class="form-select w-auto" onchange="renderAdminSubmissions()">
+                <option value="all">عرض كل الإجابات</option>
+                <option value="pending">في انتظار التصحيح فقط</option>
+                <option value="graded">تم تصحيحها فقط</option>
+              </select>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-bordered align-middle text-center mb-0">
+                  <thead class="table-dark">
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">الطالب (الكود)</th>
+                      <th scope="col">الواجب</th>
+                      <th scope="col">إجابة الطالب / ملف Word</th>
+                      <th scope="col">الحالة</th>
+                      <th scope="col" style="min-width: 240px;">التصحيح (الدرجة + ملاحظة الميس)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="submissionsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- الشاشة 6 (جديدة): صلاحيات المستخدمين       -->
+        <!-- خاصة بأ/ أسماء الجوهري فقط                 -->
+        <!-- ========================================== -->
+        <section id="usersAdminSection" class="d-none no-print">
+
+          <h3 class="mb-4 fw-bold text-success">
+            <i class="fa-solid fa-user-shield"></i> إدارة المدرسين المساعدين وصلاحيات الشاشات
+          </h3>
+
+          <!-- فورم إضافة أو تعديل مدرس مساعد -->
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-brand fw-bold">
+              <i class="fa-solid fa-user-plus"></i> إضافة / تعديل حساب مدرس مساعد أو سكرتارية
+            </div>
+            <div class="card-body">
+              <div id="staffFormAlert" class="alert alert-danger d-none" role="alert"></div>
+
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label for="staffName" class="form-label">الاسم الكامل *</label>
+                  <input type="text" id="staffName" class="form-control" placeholder="مثال: أ/ أحمد علي">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="staffRole" class="form-label">المسمى الوظيفي *</label>
+                  <select id="staffRole" class="form-select">
+                    <option value="مدرس مساعد">مدرس مساعد</option>
+                    <option value="سكرتارية">سكرتارية</option>
+                    <option value="مشرف منصة">مشرف منصة</option>
+                  </select>
+                </div>
+
+                <div class="col-md-3">
+                  <label for="staffEmail" class="form-label">البريد الإلكتروني (للدخول) *</label>
+                  <input type="email" id="staffEmail" class="form-control" placeholder="teacher@platform.com">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="staffPassword" class="form-label">كلمة المرور *</label>
+                  <input type="text" id="staffPassword" class="form-control" placeholder="كلمة المرور">
+                </div>
+
+                <!-- اختيار الشاشات المسموح بها -->
+                <div class="col-12 mt-3">
+                  <label class="form-label fw-bold text-success d-block mb-2">
+                    <i class="fa-solid fa-key"></i> حدد الشاشات المسموح لهذا المستخدم بالدخول إليها:
+                  </label>
+                  <div class="row g-2 bg-light p-3 rounded border">
+                    <div class="col-sm-6 col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input perm-checkbox" type="checkbox" value="dashboard" id="perm_dashboard">
+                        <label class="form-check-label" for="perm_dashboard">لوحة التحكم والتقارير المالية</label>
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input perm-checkbox" type="checkbox" value="students" id="perm_students">
+                        <label class="form-check-label" for="perm_students">إدارة الطلاب والمدفوعات</label>
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input perm-checkbox" type="checkbox" value="groups" id="perm_groups">
+                        <label class="form-check-label" for="perm_groups">المجموعات ومواعيد الحصص</label>
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input perm-checkbox" type="checkbox" value="attendance" id="perm_attendance">
+                        <label class="form-check-label" for="perm_attendance">الحضور والغياب وتفعيل QR</label>
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input perm-checkbox" type="checkbox" value="lmsAdmin" id="perm_lmsAdmin">
+                        <label class="form-check-label" for="perm_lmsAdmin">الواجبات وتصحيح الإجابات</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 d-flex gap-2 mt-3">
+                  <button id="saveStaffBtn" onclick="handleSaveStaffUser()" class="btn btn-brand px-4" type="button">
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ المستخدم والصلاحيات
+                  </button>
+                  <button id="cancelStaffEditBtn" onclick="cancelStaffEdit()" class="btn btn-secondary px-4 d-none" type="button">
+                    إلغاء التعديل
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- جدول المدرسين المساعدين وصلاحياتهم -->
+          <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold">
+              <i class="fa-solid fa-users-gear text-success"></i> قائمة المستخدمين وصلاحياتهم الحالية
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle text-center mb-0">
+                  <thead class="table-dark">
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">الاسم والمسمى</th>
+                      <th scope="col">البريد الإلكتروني</th>
+                      <th scope="col">كلمة المرور</th>
+                      <th scope="col">الشاشات المسموح بها</th>
+                      <th scope="col">الحالة</th>
+                      <th scope="col">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffUsersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- الشاشة 7: بوابة الطالب (المنصة + Scan QR)  -->
+        <!-- ========================================== -->
+        <section id="studentPortalSection" class="d-none no-print">
+
+          <div id="studentLoginCard" class="card shadow-sm mx-auto mt-5" style="max-width: 440px;">
+            <div class="card-header bg-brand text-center py-3">
+              <h5 class="mb-0">
+                <i class="fa-solid fa-book-open-reader brand-gold"></i> بوابة الطالب — منصة أ/ أسماء الجوهري
+              </h5>
+            </div>
+            <div class="card-body p-4">
+              <div id="portalLoginAlert" class="alert alert-danger d-none" role="alert"></div>
+
+              <form onsubmit="handleStudentLogin(event)">
+                <div class="mb-3">
+                  <label for="portalEmail" class="form-label">البريد الإلكتروني</label>
+                  <input type="email" id="portalEmail" class="form-control" placeholder="مثال: ahmed@student.com" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="portalPassword" class="form-label">كلمة المرور</label>
+                  <input type="password" id="portalPassword" class="form-control" placeholder="1234" required>
+                </div>
+
+                <button type="submit" class="btn btn-brand w-100">
+                  <i class="fa-solid fa-right-to-bracket"></i> دخول المنصة
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div id="studentPortalContent" class="d-none">
+            <div class="card shadow-sm border-0 bg-brand mb-4">
+              <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                  <h4 class="mb-1 fw-bold">
+                    أهلاً بك يا <span id="portalStudentName"></span>
+                  </h4>
+                  <div class="d-flex flex-wrap gap-2 mt-2">
+                    <span class="badge bg-warning text-dark fs-6" id="portalStudentCode"></span>
+                    <span class="badge bg-light text-dark fs-6" id="portalStudentClass"></span>
+                    <span class="badge bg-light text-success fs-6" id="portalStudentGroup"></span>
+                  </div>
+                </div>
+
+                <button onclick="handleStudentLogout()" class="btn btn-light text-danger fw-bold" type="button">
+                  <i class="fa-solid fa-right-from-bracket"></i> تسجيل خروج
+                </button>
+              </div>
+            </div>
+
+            <div class="card shadow-sm border-success mb-4">
+              <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <h6 class="mb-0 fw-bold text-success">
+                  <i class="fa-solid fa-qrcode"></i> تسجيل الحضور السريع (QR Scan)
+                </h6>
+                <div class="d-flex gap-2">
+                  <button id="startScanBtn" onclick="startQrScanner()" class="btn btn-brand btn-sm" type="button">
+                    <i class="fa-solid fa-camera"></i> فتح الكاميرا للـ Scan
+                  </button>
+                  <button id="stopScanBtn" onclick="stopQrScanner()" class="btn btn-outline-danger btn-sm d-none" type="button">
+                    إغلاق الكاميرا
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="qrScanFeedback" class="alert d-none mb-3" role="alert"></div>
+                <div id="qrReader" class="mx-auto mb-3" style="max-width: 360px;"></div>
+
+                <div class="row g-2 align-items-center justify-content-center">
+                  <div class="col-md-5">
+                    <input type="text" id="manualQrCodeInput" class="form-control form-control-sm" placeholder="أو أدخل كود الجلسة يدوياً لو الكاميرا غير متاحة...">
+                  </div>
+                  <div class="col-md-3">
+                    <button onclick="submitManualQrCode()" class="btn btn-outline-success btn-sm w-100" type="button">
+                      <i class="fa-solid fa-check"></i> تأكيد الحضور بالكود
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="fw-bold mb-3 text-success">
+              <i class="fa-solid fa-file-pen"></i> الواجبات والأسئلة المطلوبة منك
+            </h5>
+
+            <div id="portalAssignmentsContainer" class="row g-4"></div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
   </div>
-</div>
 
-        <!--add-Button -->
-
-<div class="d-grid mt-5 w-25 mb-5  mx-auto">
-  <button onclick="addStudent()" class=" btn btn-success" type="button">+++ اضافة طالب +++</button>
-</div>
-
-<div>
-
-  
-  <input  oninput=" search( )" id="search" class="w-25 mx-auto form-control"   type="text" placeholder="استعلام عن طالب"  aria-label="default input example">
-</div>
-
-<!--table Display student-->
-<div class="teble  w-75 mx-auto table-responsive     ">
-    <table class="table mt-4  table-striped">
-  <thead>
-    <tr>
-      <th scope="col">ترتيب الطالب</th>
-      <th scope="col">اسم الطالب</th>
-      <th scope="col">هاتف الطالب </th>
-      <th scope="col">هاتف ولي الامر </th>
-      <th scope="col"> المرحله الدراسيه</th>
-      <th scope="col">  ملحوظة عن الطالب</th>
-      <th scope="col"> حذف الطالب </th>
-      <th scope="col">  تعديل بيانات الطالب</th>
-    </tr>
-  </thead>
-  <tbody id="table-row">
-  
-    
-  </tbody>
-</table>
-</div>
-
-
-
-<script src="js/bootstrap.bundle.js"></script>
+  <script src="js/bootstrap.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/db.js"></script>
 <script src="js/index.js"></script>
- 
 </body>
 </html>

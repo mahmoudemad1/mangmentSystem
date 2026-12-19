@@ -3,3 +3,75 @@ body{
 
     background-color: rgb(142, 120, 73);
 }
+
+/* ==========================================
+   تحسينات الموبايل (Mobile Responsive)
+   ========================================== */
+@media (max-width: 767.98px) {
+  /* تحويل القائمة الجانبية لشريط أفقي قابل للتمرير فوق الشاشة */
+  .sidebar {
+    min-height: auto !important;
+    padding: 10px 8px !important;
+  }
+
+  .sidebar h6 {
+    display: none;
+  }
+
+  .sidebar .nav {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar .nav-item {
+    flex: 0 0 auto;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+
+  .sidebar .nav-link {
+    white-space: nowrap;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    margin-bottom: 0 !important;
+    border-right: none !important;
+  }
+
+  .sidebar .nav-link.active {
+    border-bottom: 3px solid var(--brand-gold);
+  }
+
+  /* توسيع المحتوى والفورم لملء شاشة الموبايل */
+  #mainContent {
+    padding: 12px !important;
+  }
+
+  .w-75 {
+    width: 100% !important;
+  }
+
+  /* منع الزووم التلقائي المزعج في موبايلات آيفون عند الكتابة */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* تحسين عرض الجداول والـ QR على الموبايل */
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.85rem;
+  }
+
+  #qrReader {
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+
+  .navbar-brand {
+    font-size: 1rem !important;
+  }
+}
